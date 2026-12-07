@@ -1,0 +1,560 @@
+/* ==========================================================================
+   1. GLOBAL STYLES & CSS RESET
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Space Grotesk', sans-serif;
+  background: #000;
+  color: #fff;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #00e5ff;
+  color: #000;
+}
+
+/* ==========================================================================
+   1B. FULL-PAGE INTERACTIVE ELECTRONICS CANVAS
+   ========================================================================== */
+#electronics-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  display: block;
+}
+
+/* ==========================================================================
+   2. HERO SECTION
+   ========================================================================== */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  display: flex;
+  z-index: 10;
+}
+
+.hero-left {
+  position: relative;
+  flex-shrink: 0;
+  width: 25%;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(2rem, 3.5vw, 3.5rem);
+  z-index: 20;
+  overflow: visible;
+}
+
+.hero-left::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.72) 78%, rgba(0, 0, 0, 0) 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 78%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 78%, transparent 100%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.hero-name {
+  font-weight: 700;
+  color: #fff;
+  text-transform: uppercase;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-size: clamp(1.8rem, 5.5vw, 7rem);
+  white-space: nowrap;
+  position: relative;
+  z-index: 30;
+  min-height: clamp(1.8rem, 5.5vw, 7rem);
+}
+
+.hero-subtitle {
+  margin-top: clamp(0.75rem, 1.25vw, 1.25rem);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: clamp(0.55rem, 1vw, 0.9rem);
+  white-space: nowrap;
+  position: relative;
+  z-index: 30;
+  min-height: 1.5em;
+}
+
+/* ==========================================================================
+   3. ANIMATIONS & FADE-IN ELEMENTS
+   ========================================================================== */
+.blinking-cursor {
+  font-weight: bold;
+  color: #fff;
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.hero-contacts {
+  margin-top: clamp(1.25rem, 1.75vw, 1.75rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  position: relative;
+  z-index: 30;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1s ease;
+}
+
+.read-more-btn {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 150px;
+  transform: none;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  cursor: pointer;
+  border: none;
+  box-shadow: none;
+  outline: none;
+  padding-bottom: 2rem;
+  background: transparent;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1s ease;
+}
+
+.hero-contacts.visible,
+.read-more-btn.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.hero-contact-link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #9ca3af;
+  text-decoration: none;
+  font-size: clamp(0.5rem, 0.75vw, 0.72rem);
+  transition: color 0.2s;
+}
+
+.hero-contact-link:hover {
+  color: #00e5ff;
+}
+
+.hero-contact-link svg {
+  flex-shrink: 0;
+  width: clamp(0.65rem, 0.9vw, 0.85rem);
+  height: clamp(0.65rem, 0.9vw, 0.85rem);
+}
+
+.hero-contact-link span {
+  font-family: monospace;
+  white-space: nowrap;
+}
+
+.hero-right {
+  position: relative;
+  width: 75%;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.hero-fade {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 35%;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.45) 0%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 75%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 75%, transparent 100%);
+  z-index: 20;
+  pointer-events: none;
+}
+
+.read-more-text {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+  text-shadow: 0px 0px 20px rgba(0, 0, 0, 1), 0px 4px 15px rgba(0, 0, 0, 0.8), 0px 0px 8px rgba(0, 0, 0, 1);
+  transition: color 0.3s;
+}
+
+.read-more-icon {
+  color: rgba(255, 255, 255, 0.6);
+  filter: drop-shadow(0px 0px 8px rgba(0, 0, 0, 1)) drop-shadow(0px 3px 10px rgba(0, 0, 0, 0.9));
+  transition: color 0.3s;
+  animation: bounce 1s infinite;
+}
+
+.read-more-btn:hover .read-more-text,
+.read-more-btn:hover .read-more-icon {
+  color: #00e5ff;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* ==========================================================================
+   4. CONTENT SECTION (FLEXBOX ROWS)
+   ========================================================================== */
+.content-section {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.68) 140px, rgba(0, 0, 0, 0.68) 100%);
+  padding: 6rem clamp(1.5rem, 6vw, 6rem);
+}
+
+.content-container {
+  max-width: 80rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4rem; /* Spacing between major rows */
+}
+
+.card-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  align-items: stretch; /* Forces side-by-side cards to match height */
+}
+
+.card-row > * {
+  /* DEFAULT: 3 cards per row. flex-grow stretches them to fill empty space */
+  flex: 1 1 calc(33.333% - 2rem);
+  min-width: 300px; 
+}
+
+/* CSS QUANTITY QUERY: If there are exactly 4 items in this row, 
+   force them to be 50% width to create a perfect 2x2 grid instead of 3x1 */
+.card-row > :first-child:nth-last-child(4),
+.card-row > :first-child:nth-last-child(4) ~ * {
+  flex: 1 1 calc(50% - 2rem);
+}
+
+.card-column {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.column-heading {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: #00e5ff;
+  border-bottom: 1px solid #164e63;
+  padding-bottom: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.card {
+  background: rgba(13, 15, 18, 0.84);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid #222;
+  padding: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s, transform 0.3s, background-color 0.3s;
+  display: flex;
+  flex-direction: column; /* Ensures content fills properly if card is stretched */
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(0, 229, 255, 0.5), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.card:hover {
+  border-color: rgba(0, 229, 255, 0.5);
+  transform: translateY(-4px);
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+.card h3 {
+  font-weight: 700;
+  font-size: 1.125rem;
+  color: #fff;
+  margin-bottom: 0.5rem;
+}
+
+.card .inst {
+  color: #9ca3af;
+  font-size: 0.875rem;
+  margin-bottom: 1rem;
+}
+
+.card .inst-sm {
+  color: #9ca3af;
+  font-size: 0.875rem;
+  margin-bottom: 0.25rem;
+}
+
+.meta-row {
+  display: flex;
+  align-items: center;
+  font-size: 0.75rem;
+  color: #00e5ff;
+  font-family: monospace;
+}
+
+.meta-sep {
+  margin: 0 0.5rem;
+  color: #444;
+}
+
+.date-tag {
+  color: rgba(0, 229, 255, 0.7);
+  font-size: 0.75rem;
+  font-family: monospace;
+  margin-bottom: 1rem;
+}
+
+.guide-line {
+  font-size: 0.875rem;
+  color: #9ca3af;
+  border-left: 2px solid #164e63;
+  padding: 0.25rem 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.body-text {
+  color: #d1d5db;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.project-link {
+  display: inline-block;
+  font-weight: 700;
+  font-size: 1.125rem;
+  color: #fff;
+  text-decoration: none;
+  margin-bottom: 0.25rem;
+  transition: color 0.2s;
+}
+
+.project-link:hover {
+  color: #00e5ff;
+}
+
+.skill-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.skill-label {
+  font-size: 0.625rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: rgba(0, 229, 255, 0.7);
+  font-family: monospace;
+}
+
+.skill-value {
+  color: #d1d5db;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.card.skills-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.achievement {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.ach-num {
+  color: #00e5ff;
+  font-family: monospace;
+  font-size: 0.875rem;
+  margin-top: 0.125rem;
+  flex-shrink: 0;
+}
+
+.ach-text {
+  color: #d1d5db;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.ach-text strong {
+  color: #fff;
+  font-weight: 600;
+}
+
+.card.ach-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.contact-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.contact-label {
+  font-size: 0.625rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: #9ca3af;
+}
+
+.contact-value {
+  color: #fff;
+  font-size: 0.875rem;
+  font-family: monospace;
+  text-decoration: none;
+  word-break: break-all;
+  transition: color 0.2s;
+}
+
+.contact-value:hover {
+  color: #00e5ff;
+}
+
+.card.contact-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* ==========================================================================
+   5. RESPONSIVE DESIGN (MOBILE PHONES & TABLETS)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .hero {
+    flex-direction: column;
+  }
+
+  .hero-left {
+    width: 100%;
+    height: 40dvh;
+    background: transparent;
+  }
+
+  .hero-left::before {
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.72) 78%, rgba(0, 0, 0, 0) 100%);
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .hero-right {
+    width: 100%;
+    height: 60dvh;
+  }
+
+  .hero-name {
+    white-space: normal;
+    font-size: clamp(2.5rem, 10vw, 4rem);
+  }
+
+  .hero-subtitle {
+    white-space: normal;
+    font-size: 0.7rem;
+  }
+
+  .hero-contact-link {
+    font-size: 0.7rem;
+  }
+
+  .hero-contact-link svg {
+    width: 0.75rem;
+    height: 0.75rem;
+  }
+
+  /* Stacks columns vertically on mobile */
+  .card-row {
+    flex-direction: column;
+  }
+}
+
+/* ==========================================================================
+   6. FOOTER RIBBON (END OF PAGE)
+   ========================================================================== */
+.footer-ribbon {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  background: rgba(13, 15, 18, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-top: 1px solid #222;
+  color: #00e5ff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  padding: 1rem 20px;
+  font-family: 'Space Grotesk', sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  text-align: center;
+}
+
+.footer-ribbon span {
+  color: #fff;
+}
