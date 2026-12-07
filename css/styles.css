@@ -486,11 +486,14 @@ body {
 @media (max-width: 768px) {
   .hero {
     flex-direction: column;
+    height: 100vh;
+    height: 100svh;
   }
 
   .hero-left {
     width: 100%;
-    height: 40dvh;
+    height: 40vh;
+    height: 40svh;
     background: transparent;
   }
 
@@ -502,7 +505,12 @@ body {
 
   .hero-right {
     width: 100%;
-    height: 60dvh;
+    height: 60vh;
+    height: 60svh;
+  }
+
+  .hero-fade {
+    display: none;
   }
 
   .hero-name {

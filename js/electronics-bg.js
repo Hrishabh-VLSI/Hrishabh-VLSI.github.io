@@ -239,18 +239,20 @@
     return ic;
   }
 
-  function buildBoard() {
+  function syncCanvasSize() {
     width = window.innerWidth;
     height = window.innerHeight;
     dpr = Math.min(window.devicePixelRatio || 1, 2);
 
     canvas.width = Math.floor(width * dpr);
     canvas.height = Math.floor(height * dpr);
-    canvas.style.width = width + 'px';
-    canvas.style.height = height + 'px';
+  }
+
+  function buildBoard() {
+    syncCanvasSize();
 
     const docHeight = Math.max(document.documentElement.scrollHeight, height * 2.5);
-    boardHeight = height + (docHeight - height) * SCROLL_PARALLAX + 220;
+    boardHeight = height + (docHeight - height) * SCROLL_PARALLAX + 400;
 
     traces = [];
     vias = [];
@@ -1059,13 +1061,18 @@
 
   let resizeTimer = null;
   window.addEventListener('resize', () => {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => {
-      if (Math.abs(window.innerWidth - lastBuiltWidth) > 2 || Math.abs(window.innerHeight - height) > 40) {
+    // Immediately keep canvas buffer aligned with viewport (prevents mobile URL-bar black gap)
+    syncCanvasSize();
+
+    // Only rebuild the PCB layout if width changed (orientation/window resize),
+    // never on vertical-only mobile address bar collapse while scrolling.
+    if (Math.abs(window.innerWidth - lastBuiltWidth) > 2) {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
         lastBuiltWidth = window.innerWidth;
         buildBoard();
-      }
-    }, 120);
+      }, 120);
+    }
   });
 
   // Initial setup
