@@ -5,6 +5,7 @@
   if (!ctx) return;
 
   const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isTouchOnly = window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches;
   const SCROLL_PARALLAX = 0.52;
   const PROBE_RADIUS = 235;
 
@@ -1015,8 +1016,13 @@
     requestAnimationFrame(frame);
   }
 
-  // Event Listeners (window-level so interaction works everywhere, even over cards)
+  // Event Listeners (window-level so interaction works everywhere, even over cards;
+  // disabled on touch screens so scrolling/tapping doesn't trigger hover glow or ripples)
   window.addEventListener('pointermove', (e) => {
+    if (isTouchOnly || e.pointerType === 'touch') {
+      pointer.active = false;
+      return;
+    }
     const dx = e.clientX - pointer.x;
     const dy = e.clientY - pointer.y;
     pointer.speed = pointer.active ? Math.hypot(dx, dy) : 0;
@@ -1026,6 +1032,10 @@
   }, { passive: true });
 
   window.addEventListener('pointerdown', (e) => {
+    if (isTouchOnly || e.pointerType === 'touch') {
+      pointer.active = false;
+      return;
+    }
     pointer.x = e.clientX;
     pointer.y = e.clientY;
     pointer.active = true;
